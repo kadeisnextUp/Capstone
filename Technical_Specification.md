@@ -2,7 +2,7 @@
 - **Team Members:** Kaden Sawyer, Laila Raines
 - **Version:** 1.2 | **Date:** 2026-12-01
 - **Traces to:** [Requirements_Document.md](Requirements_Document.md) version 1.2 (2026-12-01)
-- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Test_Plan.md](docs/Test_Plan.md)
+- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Test_Plan.md](Test_Plan.md)
 
 ## 1. Version and Change Log
  
@@ -205,7 +205,7 @@ Items D1 and D2 mark "[Confirm]" (team skill fit with FastAPI, React, and push n
  
 ## 6. Traceability Matrix
  
-Status is Designed, In progress, or Planned. Every row has a design component, so no row is ORPHANED. Test cases are the IDs in the Week 10 [Test Plan](docs/Test_Plan.md) (Assignment 10), which tests the 23 Must requirements with 69 cases. Should and Could requirements are not in this test cycle, and constraints are tested through the requirements that carry them. Each description names its acceptance criterion where one exists.
+Status is Designed, In progress, or Planned. Every row has a design component, so no row is ORPHANED. Test cases are the IDs in the Week 10 [Test Plan](Test_Plan.md) (Assignment 10), which tests the 23 Must requirements with 69 cases. Should and Could requirements are not in this test cycle, and constraints are tested through the requirements that carry them. Each description names its acceptance criterion where one exists.
  
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 | ------ | ----------- | --------------------------- | ------ | --------- |

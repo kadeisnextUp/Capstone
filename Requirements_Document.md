@@ -1,7 +1,7 @@
 # Campus Companion: Requirements Document
 - **Team Members:** Kaden Sawyer, Laila Raines
 - **Version:** 1.2 | **Date:** 2026-12-01
-- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Technical_Specification.md](Technical_Specification.md) | [Test_Plan.md](docs/Test_Plan.md)
+- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Technical_Specification.md](Technical_Specification.md) | [Test_Plan.md](Test_Plan.md)
 
 ## 1. Version and Change Log
  
