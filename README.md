@@ -87,6 +87,7 @@ Capstone deliverables live in [`/docs`](docs/):
 - [Ethics Statement](Ethics_Statement.md) (repository root), with its attribution list in [NOTICE.md](docs/NOTICE.md)
 - [Requirements Document](Requirements_Document.md) (repository root)
 - [Technical Specification](Technical_Specification.md) (repository root)
+- [Test Plan](Test_Plan.md) (repository root)
 
 ## Status
 
