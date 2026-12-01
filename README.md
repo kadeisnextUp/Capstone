@@ -27,10 +27,10 @@ preferences, work out what is feasible and worth recommending.
 
 | Name | Role |
 | --- | --- |
-| Kaden Sawyer | TBD |
-| Laila Raines | TBD |
+| Kaden Sawyer | Backend |
+| Laila Raines | Frontend |
 
-**Faculty advisor:** TBD
+**Faculty advisor:** Professor Yu Zhao - Department: CEAS- Computer Science
 
 ## Repository structure
 
@@ -45,12 +45,14 @@ preferences, work out what is feasible and worth recommending.
 
 | Layer | Choice |
 | --- | --- |
-| Mobile | React Native |
-| Web | TBD |
-| Server | TBD |
-| Database | TBD |
-| Auth | TBD |
-| Maps | Open map data source (TBD) |
+| Mobile | React Native, built with Expo development builds |
+| Web | React with Vite (the A2 admin portal is a stretch goal) |
+| Server | Python and FastAPI |
+| Database | Supabase (PostgreSQL) |
+| Auth | Supabase Auth, UC email addresses only |
+| Maps | OpenStreetMap data, drawn with MapLibre on OpenFreeMap tiles |
+
+The [Technical Specification](Technical_Specification.md) gives the reason for each choice.
 
 ## Getting started
 
@@ -82,11 +84,14 @@ Capstone deliverables live in [`/docs`](docs/):
 
 - [Constraints Essay](docs/Constraints_Essay.md)
 - [Professional Biography](docs/Professional_Biography.md)
+- [Ethics Statement](Ethics_Statement.md) (repository root), with its attribution list in [NOTICE.md](docs/NOTICE.md)
+- [Requirements Document](Requirements_Document.md) (repository root)
+- [Technical Specification](Technical_Specification.md) (repository root)
 
 ## Status
 
 - [x] Project idea approved
 - [x] Repository set up with CI and branch protection
-- [ ] Faculty advisor confirmed
-- [ ] User stories and use cases
+- [x] Faculty advisor confirmed
+- [x] User stories and use cases
 - [ ] App folders scaffolded
