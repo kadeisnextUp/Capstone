@@ -1,7 +1,8 @@
-# Campus Companion: Requirements Document
+# Campus Companion: Technical Specification
 - **Team Members:** Kaden Sawyer, Laila Raines
-- **Version:** 1.1 | **Date:** 2026-11-18
-- **Related Files:** User_stories.md | Design_Diagrams
+- **Version:** 1.2 | **Date:** 2026-12-01
+- **Traces to:** [Requirements_Document.md](Requirements_Document.md) version 1.2 (2026-12-01)
+- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Test_Plan.md](docs/Test_Plan.md)
 
 ## 1. Version and Change Log
  
@@ -9,6 +10,7 @@
 | ------- | ---- | ------ | ------ |
 | 1.0 | 2026-11-11 | Draft from D0, before D1 and D2 were finished; the stack and most interfaces were TBD. | Laila and Kaden |
 | 1.1 | 2026-11-18 | Rebuilt from D0, D1, and D2. Interfaces use D2's revised IDs (I1a to I14), the endpoint table lists all 24 endpoints, the stack is filled in, and every matrix row names a design component. | Laila and Kaden |
+| 1.2 | 2026-12-01 | Title corrected (it read "Requirements Document"). Moved to the repository root, and now traces to Requirements Document 1.2. The Test Case column is filled in from the Week 10 Test Plan. The A2 web app and admin portal is marked as a stretch goal, following the Week 8 plan (T25). The architecture summary links the D0 diagram, and every stack row cites a requirement ID. The advisor review is recorded in section 7. | Kaden Sawyer |
  
 - **Design changes since D0, and why.** D0 itself is unchanged. D2 Part 2.15 records how its interfaces work now.
  
@@ -20,15 +22,15 @@
 | Multi-row writes run as PostgreSQL functions (R-05) | Each supabase-py call is its own transaction, so a series of calls cannot be all-or-nothing. |
 | Walks are drawn on a map (US-05-M), sign-up is limited to UC email (NFR-09), and events are not saved to schedules (GAP-3). All decided 2026-11-11 | The map helps students find the buildings, UC email shows that club requests come from real accounts, and notices and lists already show every event. |
  
-The peer design review is not complete, so any change it produces will be added here in version 1.2
+The peer design review is not complete, so any change it produces will be added here in a later version.
  
 ## 2. Architecture Summary
  
-Campus Companion uses a client-server architecture with a pipeline inside the server for each flow, as chosen in D0 Part 6. The apps are A1 (React Native mobile app) and A2 (React web app and admin portal). They call one Python (FastAPI) server over HTTPS, and sign in directly with Supabase Auth. The server runs the seven D0 components, C1 Information Check, C2 Route Planner, C3 Event Check, C4 Club Check, C5 Club Categories, C6 Event Classifier, and C7 Interest Finder, plus four glue components: G1 Authentication, G2 Notifications, G3 Configuration, and G4 Logging. Supabase holds the data (PostgreSQL). The external systems are E1 Open Map Data (OpenStreetMap, imported by hand), E2 Campus Links (GetInvolvedUC, checked by an admin), E3 OpenFreeMap (background map tiles), and the Expo Push Service.
+Campus Companion uses a client-server architecture with a pipeline inside the server for each flow, as chosen in D0 Part 6. The apps are A1 (React Native mobile app) and A2 (React web app and admin portal). A2 is a stretch goal in the Week 8 plan (T25); until it exists, admins call the admin endpoints from FastAPI's built-in /docs page. The apps call one Python (FastAPI) server over HTTPS, and sign in directly with Supabase Auth. The server runs the seven D0 components, C1 Information Check, C2 Route Planner, C3 Event Check, C4 Club Check, C5 Club Categories, C6 Event Classifier, and C7 Interest Finder, plus four glue components: G1 Authentication, G2 Notifications, G3 Configuration, and G4 Logging. Supabase holds the data (PostgreSQL). The external systems are E1 Open Map Data (OpenStreetMap, imported by hand), E2 Campus Links (GetInvolvedUC, checked by an admin), E3 OpenFreeMap (background map tiles), and the Expo Push Service.
  
 The server runs on one host, not yet chosen (Q1), in the same region as the Supabase project. The Supabase secret key lives only in that host's settings, and the apps hold only a login session.
  
-Data flows in two pipelines that meet at the event data. In the student flow, a schedule PDF goes to C1, which returns course drafts for review and saves them only after the student confirms (D-01). C2 looks up walks in a table built ahead of time from E1 (D-02), and C3 combines interests, courses, walks, and C6's candidate events into suggestions. In the club flow, a club request goes to C4, an admin approves it against E2 (D-04), C5 limits an event's categories to the club's, and C6 stores the event together with a notification_job row in one transaction. C7's worker reads the job, finds interested students, and G2 sends notices through Expo. The D0 diagram and D2 Figure 1 are in [Design_Diagrams](Design_Diagrams/) and are not copied here.
+Data flows in two pipelines that meet at the event data. In the student flow, a schedule PDF goes to C1, which returns course drafts for review and saves them only after the student confirms (D-01). C2 looks up walks in a table built ahead of time from E1 (D-02), and C3 combines interests, courses, walks, and C6's candidate events into suggestions. In the club flow, a club request goes to C4, an admin approves it against E2 (D-04), C5 limits an event's categories to the club's, and C6 stores the event together with a notification_job row in one transaction. C7's worker reads the job, finds interested students, and G2 sends notices through Expo. The [D0 block diagram](docs/Design_Diagrams/D0_Block_Diagram.png) shows these components and flows, and [D2 Figure 1](docs/Design_Diagrams/D2_Complete_System.png) shows the finished system with the glue components. Both are in [Design_Diagrams](docs/Design_Diagrams/) and are not copied here.
  
 
 ## 3. Interfaces and Data Formats
@@ -184,10 +186,10 @@ Items D1 and D2 mark "[Confirm]" (team skill fit with FastAPI, React, and push n
 | PDF reading | pdfplumber, first 5 pages, 8 s limit | REQ-02 and REQ-04; PyMuPDF passed over because of its AGPL license. |
 | Walking routes | OpenStreetMap data through OSMnx and NetworkX, stored as a walk table | CON-02, NFR-05, REQ-08; map data is ODbL and needs the credit. |
 | Mobile app (A1) | React Native as an Expo development build, with expo-notifications | NFR-10 (native controls work with VoiceOver and TalkBack); REQ-20. |
-| Web app and admin portal (A2) | React with Vite | REQ-12 (admin approvals); static files load quickly. |
+| Web app and admin portal (A2) | React with Vite (stretch goal, Week 8 plan T25) | REQ-12 (admin approvals); static files load quickly. Until it is built, REQ-12 is met through the admin endpoints on FastAPI's /docs page. |
 | Map display | MapLibre (React Native in A1, GL JS in A2) with OpenFreeMap tiles | REQ-09, NFR-05, NFR-07; free and keyless, built from the same open data. |
 | Push notices | Expo Push Service, called with httpx | REQ-17, REQ-18, NFR-07; one API for iPhone and Android, 100 notices per request. |
-| Shared API types | TypeScript types generated from FastAPI's API description (tool to be picked) | Keeps the apps in step with the server. |
+| Shared API types | TypeScript types generated from FastAPI's API description (tool to be picked) | Keeps the apps in step with the server, so the field the server names in a 422 error is the one the app highlights (REQ-02, REQ-16). |
 | Configuration and logging | Pydantic settings from environment variables; Python logging as JSON lines | NFR-04 (secrets stay on the host), NFR-02 (allow-listed fields), measuring the REQ-02 and REQ-17 budgets. |
 | Hosting | Not chosen (Q1): Render, Railway, or Azure for Students, in Supabase's region | Must not sleep, or REQ-02 and REQ-17 fail; up to $7 a month (NFR-07). |
  
@@ -203,52 +205,53 @@ Items D1 and D2 mark "[Confirm]" (team skill fit with FastAPI, React, and push n
  
 ## 6. Traceability Matrix
  
-Status is Designed, In progress, or Planned. Every row has a design component, so no row is ORPHANED. The Test Case column is TBD because the Week 10 test plan (Assignment 10) is not written yet; each description names its acceptance criterion where one exists.
+Status is Designed, In progress, or Planned. Every row has a design component, so no row is ORPHANED. Test cases are the IDs in the Week 10 [Test Plan](docs/Test_Plan.md) (Assignment 10), which tests the 23 Must requirements with 69 cases. Should and Could requirements are not in this test cycle, and constraints are tested through the requirements that carry them. Each description names its acceptance criterion where one exists.
  
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 | ------ | ----------- | --------------------------- | ------ | --------- |
-| REQ-01 | Accept only PDFs of 10 MB or less (AC-01.6) | C1 Information Check: upload guard, I1a (D2 2.3); A1 size check (2.14) | Designed | TBD |
-| REQ-02 | Show 5 courses within 10 s (AC-01.1) | C1 Information Check: parse_schedule(), match_building() (D2 2.3); CourseDraft (D1 Part 5) | Designed | TBD |
-| REQ-03 | Review, confirm in 5 s, or cancel (AC-01.2, AC-01.3) | C1 Information Check: PUT /v1/schedule/courses, replace_courses (D1 Part 5; D2 2.2); A1 import flow (2.14) | Designed | TBD |
-| REQ-04 | No courses or unreadable: manual entry in 10 s (AC-01.4) | C1 Information Check: import_schedule() error paths (D2 2.3; EC-03, EC-06, EC-08) | Designed | TBD |
-| REQ-05 | Building suggestions in 2 s (AC-01.5) | C1 Information Check: GET /v1/buildings (D1 Part 5); building table (D1 Figure 2) | Designed | TBD |
-| REQ-06 | Save nothing before consent | C1 Information Check and G1 Authentication: consented_at, require_consent (D2 2.3, 2.10) | Designed | TBD |
-| REQ-07 | Save 0 to 20 interest categories | C1 Information Check: PUT /v1/me/interests (D2 2.3); C5 Club Categories list (2.7) | Designed | TBD |
-| REQ-08 | Walk time and status for each leg | C2 Route Planner: build_walk_table(), get_walk(), GET /v1/schedule/routes (D1 3.1, Part 5; D2 2.4) | Designed | TBD |
-| REQ-09 | Draw each walk on a map | C2 Route Planner: walk_time.path (D1 Figure 2); A1 and A2 route map; E3 (D2 2.14) | Designed | TBD |
-| REQ-10 | Suggest events that fit between classes | C3 Event Check: suggest_events() (D1 3.2); C6 list_candidate_events() (I6, D2 2.8) | Designed | TBD |
-| REQ-11 | List published events with a category filter | C6 Event Classifier: GET /v1/events and /{event_id} (D2 2.8) | Designed | TBD |
-| REQ-12 | Request, approve, or deny a club | C4 Club Check: club_request, decide_club_request (D2 2.6, Figure 4a); A2 admin portal (2.14); E2 check (I12) | Designed | TBD |
-| REQ-13 | Revoke a club and cancel its events | C4 Club Check: revoke endpoint; cancel_club_events (D2 2.6, 2.8) | Designed | TBD |
-| REQ-14 | Limit event categories to the club's | C5 Club Categories: resolve_event_categories(), club_category (D2 2.7) | Designed | TBD |
-| REQ-15 | Post an event, listed in 5 s (AC-02.1 list) | C6 Event Classifier: save_event() (D1 Part 5), publish_event (D2 2.8, Figure 3); C4 posting endpoint (2.6) | Designed | TBD |
-| REQ-16 | Reject a missing field, 0 notices (AC-02.3) | C6 Event Classifier: save_event() errors (D1 Part 5; D2 2.8, Figure 3) | Designed | TBD |
-| REQ-17 | Notice within 60 s, with retries (AC-02.1) | C7 Interest Finder: notification_job, process_job() (D2 2.9, Figure 4c); G2 Notifications: send_push() (2.11) | Designed | TBD |
-| REQ-18 | Cancel and send a cancel notice in 60 s (AC-02.2) | C6 Event Classifier: cancel_event (D2 2.8, Figure 4b); C7 Interest Finder: cancelled jobs (2.9) | Designed | TBD |
-| REQ-19 | Show the interested count before cancelling | C7 Interest Finder: count_interested() (D2 2.9); C4 GET /v1/clubs/{club_id}/events | Designed | TBD |
-| REQ-20 | Register and remove push tokens | G2 Notifications: push_device, POST and DELETE /v1/devices, I13 (D2 2.11) | Designed | TBD |
-| NFR-01 | Withdrawing consent deletes courses and interests | C1 Information Check: DELETE /v1/me/consent function (D2 2.3) | Designed | TBD |
-| NFR-02 | Store and send the minimum | G4 Logging allow-list (D2 2.13); G2 messages (2.11); A1 keeps no schedule on disk (2.14); C7 job cleanup (2.9) | Designed | TBD |
-| NFR-03 | Account deletion removes everything | C1 Information Check: DELETE /v1/me, delete_account_data, cascades (D2 2.2, 2.3) | Designed | TBD |
-| NFR-04 | Data isolation and secrets | G1 Authentication (D2 2.10); G3 Configuration (2.12); row-level security (D1 Part 2) | Designed | TBD |
-| NFR-05 | Open map data only, with credit | E1 Open Map Data and C2 Route Planner: import_map() (D2 2.4); E3 OpenFreeMap (2.14) | Designed | TBD |
-| NFR-06 | All 23 categories, filterable | C5 Club Categories: category list (D2 2.7); C6 GET /v1/events?category_id (2.8) | Designed | TBD |
-| NFR-07 | Free tiers except a host up to $7 a month | Whole system: build versus reuse (D2 2.16); host not chosen (Q1) | In progress | TBD |
-| NFR-08 | Suggestions within 2 s | C3 Event Check: suggest_events() (D1 3.2) | Designed | TBD |
-| NFR-09 | Only confirmed UC emails | G1 Authentication: current_user() step 3 (D2 2.10); G3 ALLOWED_EMAIL_DOMAINS (2.12); A1 and A2 sign-up check; email sender open (Q4) | In progress | TBD |
-| NFR-10 | Accessibility for every field | A1 Mobile app: accessibility rules (D2 2.14); full names from the API (D1 Part 5) | Designed | TBD |
-| NFR-11 | No partial writes | C1, C4, C6, and C7: PostgreSQL functions through rpc() (D2 2.2, R-05) | Designed | TBD |
-| NFR-12 | No lost notice jobs after a restart | C7 Interest Finder: claim_notification_jobs lease (D2 2.9, Figure 4c); notification_job (2.2) | Designed | TBD |
-| CON-01 | FERPA consent | C1 Information Check and G1 Authentication (REQ-06, NFR-01) | Designed | TBD |
-| CON-02 | Open map source | E1 Open Map Data, C2 Route Planner, E3 (NFR-05) | Designed | TBD |
-| CON-03 | Low consent friction | A1 Mobile app: one consent screen in the first-run flow (D2 2.14) | Designed | TBD |
-| CON-04 | Filter by identity-based groups | C5 Club Categories; C6 Event Classifier filter (NFR-06) | Designed | TBD |
-| CON-05 | Events next to the schedule | C3 Event Check and the A1 "For you" screen (D2 2.14) | Designed | TBD |
+| REQ-01 | Accept only PDFs of 10 MB or less (AC-01.6) | C1 Information Check: upload guard, I1a (D2 2.3); A1 size check (2.14) | Designed | TC-001 to TC-003 |
+| REQ-02 | Show 5 courses within 10 s (AC-01.1) | C1 Information Check: parse_schedule(), match_building() (D2 2.3); CourseDraft (D1 Part 5) | Designed | TC-004 to TC-006 |
+| REQ-03 | Review, confirm in 5 s, or cancel (AC-01.2, AC-01.3) | C1 Information Check: PUT /v1/schedule/courses, replace_courses (D1 Part 5; D2 2.2); A1 import flow (2.14) | Designed | TC-007 to TC-009 |
+| REQ-04 | No courses or unreadable: manual entry in 10 s (AC-01.4) | C1 Information Check: import_schedule() error paths (D2 2.3; EC-03, EC-06, EC-08) | Designed | TC-010 to TC-012 |
+| REQ-05 | Building suggestions in 2 s (AC-01.5) | C1 Information Check: GET /v1/buildings (D1 Part 5); building table (D1 Figure 2) | Designed | Not in this test cycle (Should) |
+| REQ-06 | Save nothing before consent | C1 Information Check and G1 Authentication: consented_at, require_consent (D2 2.3, 2.10) | Designed | TC-013 to TC-015 |
+| REQ-07 | Save 0 to 20 interest categories | C1 Information Check: PUT /v1/me/interests (D2 2.3); C5 Club Categories list (2.7) | Designed | TC-016 to TC-018 |
+| REQ-08 | Walk time and status for each leg | C2 Route Planner: build_walk_table(), get_walk(), GET /v1/schedule/routes (D1 3.1, Part 5; D2 2.4) | Designed | TC-019 to TC-021 |
+| REQ-09 | Draw each walk on a map | C2 Route Planner: walk_time.path (D1 Figure 2); A1 and A2 route map; E3 (D2 2.14) | Designed | Not in this test cycle (Should) |
+| REQ-10 | Suggest events that fit between classes | C3 Event Check: suggest_events() (D1 3.2); C6 list_candidate_events() (I6, D2 2.8) | Designed | TC-022 to TC-024 |
+| REQ-11 | List published events with a category filter | C6 Event Classifier: GET /v1/events and /{event_id} (D2 2.8) | Designed | TC-025 to TC-027 |
+| REQ-12 | Request, approve, or deny a club | C4 Club Check: club_request, decide_club_request (D2 2.6, Figure 4a); admin endpoints on /docs until the A2 admin portal (2.14, stretch goal) exists; E2 check (I12) | Designed | TC-028 to TC-030 |
+| REQ-13 | Revoke a club and cancel its events | C4 Club Check: revoke endpoint; cancel_club_events (D2 2.6, 2.8) | Designed | Not in this test cycle (Could) |
+| REQ-14 | Limit event categories to the club's | C5 Club Categories: resolve_event_categories(), club_category (D2 2.7) | Designed | Not in this test cycle (Should) |
+| REQ-15 | Post an event, listed in 5 s (AC-02.1 list) | C6 Event Classifier: save_event() (D1 Part 5), publish_event (D2 2.8, Figure 3); C4 posting endpoint (2.6) | Designed | TC-031 to TC-033 |
+| REQ-16 | Reject a missing field, 0 notices (AC-02.3) | C6 Event Classifier: save_event() errors (D1 Part 5; D2 2.8, Figure 3) | Designed | TC-034 to TC-036 |
+| REQ-17 | Notice within 60 s, with retries (AC-02.1) | C7 Interest Finder: notification_job, process_job() (D2 2.9, Figure 4c); G2 Notifications: send_push() (2.11) | Designed | TC-037 to TC-039 |
+| REQ-18 | Cancel and send a cancel notice in 60 s (AC-02.2) | C6 Event Classifier: cancel_event (D2 2.8, Figure 4b); C7 Interest Finder: cancelled jobs (2.9) | Designed | TC-040 to TC-042 |
+| REQ-19 | Show the interested count before cancelling | C7 Interest Finder: count_interested() (D2 2.9); C4 GET /v1/clubs/{club_id}/events | Designed | Not in this test cycle (Should) |
+| REQ-20 | Register and remove push tokens | G2 Notifications: push_device, POST and DELETE /v1/devices, I13 (D2 2.11) | Designed | TC-043 to TC-045 |
+| NFR-01 | Withdrawing consent deletes courses and interests | C1 Information Check: DELETE /v1/me/consent function (D2 2.3) | Designed | TC-046 to TC-048 |
+| NFR-02 | Store and send the minimum | G4 Logging allow-list (D2 2.13); G2 messages (2.11); A1 keeps no schedule on disk (2.14); C7 job cleanup (2.9) | Designed | TC-049 to TC-051 |
+| NFR-03 | Account deletion removes everything | C1 Information Check: DELETE /v1/me, delete_account_data, cascades (D2 2.2, 2.3) | Designed | TC-052 to TC-054 |
+| NFR-04 | Data isolation and secrets | G1 Authentication (D2 2.10); G3 Configuration (2.12); row-level security (D1 Part 2) | Designed | TC-055 to TC-057 |
+| NFR-05 | Open map data only, with credit | E1 Open Map Data and C2 Route Planner: import_map() (D2 2.4); E3 OpenFreeMap (2.14) | Designed | TC-058 to TC-060 |
+| NFR-06 | All 23 categories, filterable | C5 Club Categories: category list (D2 2.7); C6 GET /v1/events?category_id (2.8) | Designed | Not in this test cycle (Should) |
+| NFR-07 | Free tiers except a host up to $7 a month | Whole system: build versus reuse (D2 2.16); host not chosen (Q1) | In progress | TC-061 to TC-063 |
+| NFR-08 | Suggestions within 2 s | C3 Event Check: suggest_events() (D1 3.2) | Designed | Not in this test cycle (Should) |
+| NFR-09 | Only confirmed UC emails | G1 Authentication: current_user() step 3 (D2 2.10); G3 ALLOWED_EMAIL_DOMAINS (2.12); A1 and A2 sign-up check; email sender open (Q4) | In progress | TC-064 to TC-066 |
+| NFR-10 | Accessibility for every field | A1 Mobile app: accessibility rules (D2 2.14); full names from the API (D1 Part 5) | Designed | TC-067 to TC-069 |
+| NFR-11 | No partial writes | C1, C4, C6, and C7: PostgreSQL functions through rpc() (D2 2.2, R-05) | Designed | Not in this test cycle (Should) |
+| NFR-12 | No lost notice jobs after a restart | C7 Interest Finder: claim_notification_jobs lease (D2 2.9, Figure 4c); notification_job (2.2) | Designed | Not in this test cycle (Should) |
+| CON-01 | FERPA consent | C1 Information Check and G1 Authentication (REQ-06, NFR-01) | Designed | Through REQ-06 and NFR-01: TC-013 to TC-015, TC-046 to TC-048 |
+| CON-02 | Open map source | E1 Open Map Data, C2 Route Planner, E3 (NFR-05) | Designed | Through NFR-05: TC-058 to TC-060 |
+| CON-03 | Low consent friction | A1 Mobile app: one consent screen in the first-run flow (D2 2.14) | Designed | None (no tested requirement carries it) |
+| CON-04 | Filter by identity-based groups | C5 Club Categories; C6 Event Classifier filter (NFR-06) | Designed | Through REQ-07 and REQ-11: TC-016 to TC-018, TC-025 to TC-027 |
+| CON-05 | Events next to the schedule | C3 Event Check and the A1 "For you" screen (D2 2.14) | Designed | Through REQ-10: TC-022 to TC-024 |
  
 ## 7. Advisor Review Record
  
 | Item | Record |
 | ---- | ------ |
-| Date of advisor review | Pending |
-| What was discussed | Pending |
-| Changes it produced | Pending |
+| Date of advisor review | 2026-11-18, in the same meeting as the presentation draft review ([Advisor_Feedback.md](Presentation/Advisor_Feedback.md)), with Kaden Sawyer, Laila Raines, and Professor Yu Zhao |
+| What was discussed | The Requirements Document and this Technical Specification, both version 1.1 |
+| Outcome | Professor Zhao approved both documents as final. |
+| Changes it produced | None. The version 1.2 changes in section 1 came after the review: corrections, links, test case IDs, and alignment with the Week 8 plan. No requirement was added, withdrawn, or renumbered. |

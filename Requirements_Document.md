@@ -1,7 +1,7 @@
 # Campus Companion: Requirements Document
-- **Team Members:** Kaden Sawyer, Laila
-- **Version:** 1.1 | **Date:** 2026-11-18
-- **Related Files:** User_stories.md | Design_Diagrams| Technical_Specification.md
+- **Team Members:** Kaden Sawyer, Laila Raines
+- **Version:** 1.2 | **Date:** 2026-12-01
+- **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Technical_Specification.md](Technical_Specification.md) | [Test_Plan.md](docs/Test_Plan.md)
 
 ## 1. Version and Change Log
  
@@ -9,8 +9,9 @@
 | ------- | ---- | ------ | ------ |
 | 1.0 | 2026-11-11 | Draft written from the Week 3 essay, the Week 4 stories, and D0, before D1 and D2 were finished. | Laila Raines, Kaden Sawyer |
 | 1.1 | 2026-11-18 | Rebuilt from the finished D1 and D2. Functional requirements are now REQ-01 to REQ-20, each tied to a Week 4 story or acceptance criterion (AC). The NFR numbers NFR-01 to NFR-09 are the ones defined in D2 Part 4, and NFR-10 to NFR-12 are new (usability and reliability). Priorities follow D2 Part 4. NFR-11 and NFR-12 are our additions (Should), and all are proposals until the team confirms them (Q5). | Laila Raines, Kaden Sawyer |
+| 1.2 | 2026-12-01 | Moved to the repository root. The team confirmed the priorities and NFR-08's 2-second budget (Q5), Expo development builds (Q2), and the CON-05 wording (Q6). The A2 web app and admin portal is now a stretch goal, following the Week 8 project plan (T25), so scope and the Admin definition say how admins work until it exists. Assumption owners and dates follow the Week 8 plan. The glossary now says where EC numbers come from and defines Catalyst, and section 3 explains the IDs that D2 added. No requirement was added, withdrawn, or renumbered. | Kaden Sawyer |
  
-IDs are stable and never reused. A dropped requirement stays in its row marked WITHDRAWN, and the change is logged here. Numbers marked † are proposals that the team has not yet confirmed.
+IDs are stable and never reused. A dropped requirement stays in its row marked WITHDRAWN, and the change is logged here.
  
 ## 2. Purpose and Scope
  
@@ -22,7 +23,8 @@ IDs are stable and never reused. A dropped requirement stays in its row marked W
 - Picking interest categories, showing the walk between back-to-back classes with its time and a route on a map, and suggesting events that fit between classes.
 - Club verification by an admin, event posting and cancelling by a verified club head, and push notices to students with matching interests.
 - Screen-reader access to every schedule and event field.
-Items left out of this release are in the Won't list (section 7).
+
+The A2 web app and admin portal is a stretch goal in the Week 8 project plan (T25). Until it exists, admins approve, deny, and revoke club requests through the same admin endpoints on the server's built-in /docs page, so every requirement here still holds without it. Items left out of this release are in the Won't list (section 7).
  
 ## 3. Stakeholders and User Goals (Week 4)
  
@@ -33,12 +35,14 @@ Items left out of this release are in the Won't list (section 7).
 | Student who needs assistive technology | Hidden | Read or listen to their schedule and campus events with accessibility tools built into the app | US-04 |
 | University student-records privacy office (FERPA) | Hidden | Schedule data is stored only with the student's consent, kept to the minimum needed, and fully deleted when the student removes it | UC-01-P; NFR-01 to NFR-04 |
 | Admin (added in D2) | Secondary | Confirm that each club request comes from a real officer before the club can post | UC-02-P |
+
+US-05-M, UC-01-P, and UC-02-P are not in User_Stories.md. D2 Part 4 added them: US-05-M is the route map added to US-05, and UC-01-P and UC-02-P are the preconditions of use cases UC-01 and UC-02.
  
 ## 4. Glossary
  
 | Term | Definition |
 | ---- | ---------- |
-| Admin | A signed-in user whose Supabase Auth role is admin (the two team members during the capstone). Approves, denies, and revokes club requests in the admin portal. |
+| Admin | A signed-in user whose Supabase Auth role is admin (the two team members during the capstone). Approves, denies, and revokes club requests through the admin endpoints: in the A2 admin portal once it is built, and on the server's /docs page until then. |
 | Assistive-technology user | A student who uses a screen reader such as VoiceOver (iOS) or TalkBack (Android). |
 | Category | One of the 23 organization categories copied from GetInvolvedUC. Students pick categories as interests, and clubs and events carry categories. |
 | Club | A student organization at the University of Cincinnati. A club exists in the system only after an admin approves it. |
@@ -48,7 +52,8 @@ Items left out of this release are in the Won't list (section 7).
 | Course | One saved class meeting: name, professor, building, room, days, times, and start and end dates. A lecture and a lab are two courses. |
 | Acceptance criterion (AC) | A numbered, testable condition from the Week 4 user stories (for example AC-01.1) that a story must meet. |
 | Course draft | A course read from a PDF that the student has not yet confirmed. It exists only in the app until confirmed. |
-| Edge case (EC) | A numbered unusual situation (for example EC-41) from the Week 4 edge-case table that a requirement must handle. |
+| Catalyst | The University of Cincinnati's student information system, which produces the schedule PDFs that students upload. |
+| Edge case (EC) | A numbered unusual situation (for example EC-41) from the D2 edge-case table (D2 Part 3) that a requirement must handle. |
 | Event | A campus activity posted by a club head: name, building, room, description, start and end times, and categories. It is published or cancelled. |
 | FERPA | The U.S. Family Educational Rights and Privacy Act, which governs student education records. |
 | GetInvolvedUC | The University of Cincinnati's student-organization site that admins check by hand (D0 calls it E2 Campus Links). |
@@ -104,7 +109,7 @@ Items left out of this release are in the Won't list (section 7).
 | NFR-05 | Open map data (legal): the system shall run routing only on our server with OpenStreetMap data, send 0 class locations to an outside routing service, and show the OpenStreetMap credit on every map. | Must | CON-02; D-02 | Inspection, Test |
 | NFR-06 | Identity-based categories (diversity): the system shall offer all 23 GetInvolvedUC categories, including Cultural and Religious, and let students filter the event list by any one of them. | Should | CON-04 | Test |
 | NFR-07 | Cost: the system shall use only services on a free tier or already paid for (the team's Apple Developer Program membership), apart from the server host, which may cost up to $7 a month. | Must | D0 Part 6 | Analysis |
-| NFR-08 | Performance: the system shall respond to GET /v1/events/suggested within 2 seconds for the default 7-day window. | Should | D1 Part 3.2 (proposed, Q5) | Test |
+| NFR-08 | Performance: the system shall respond to GET /v1/events/suggested within 2 seconds for the default 7-day window. | Should | D1 Part 3.2 (confirmed 2026-12-01, Q5) | Test |
 | NFR-09 | Account trust (security): the system shall return 403 uc_email_required to 100% of requests whose login email is unconfirmed or does not end in mail.uc.edu or uc.edu, and the apps shall refuse other domains at sign-up. | Must | UC-02-P; D2 decision 2026-11-11 | Test |
 | NFR-10 | Usability (accessibility): the system shall give 100% of schedule and event fields on every screen an accessibility label and let VoiceOver (iOS) and TalkBack (Android) read them in visual order, make buttons at least 44 by 44 points, read times as words, and show no information by color alone. | Must | US-04 | Test (manual, before each demo) |
 | NFR-11 | Reliability (atomic writes): when a database write fails, the system shall leave 0 partial changes, because every write that touches more than one row runs as one database function. | Should | D1 Part 5 (EC-09, EC-37); D2 R-05 | Test |
@@ -115,17 +120,16 @@ Items left out of this release are in the Won't list (section 7).
 - **Should (8):** REQ-05, REQ-09, REQ-14, REQ-19, NFR-06, NFR-08, NFR-11, NFR-12.
 - **Could (1):** REQ-13 revoke a club.
 - **Won't (this release):**
- 
-- Editing an event after it is posted: a mistake is fixed by cancelling and posting again (D2 GAP-2).
-- Saving an event to a student's own schedule: notices and event lists are how students find events (D2 GAP-3).
-- Holidays, breaks, hills, stairs, and weather in walking times (D2 GAP-4).
-- The orientation flow, study spaces, and dining from the README (D2 GAP-8).
-- Professor ratings, cut in Week 4 because they depended on an outside ratings source.
-- Following a single club as an interest; interests are categories only (D2 R-03).
-- Guessing a club's categories from its description by software; a person checks them at approval (D2 R-09).
-- Reading Expo's delivery receipts (D2 GAP-1).
-- Schedule import from any format other than PDF.
-- Official university maps, logos, or any connection to a student-records system.
+  - Editing an event after it is posted: a mistake is fixed by cancelling and posting again (D2 GAP-2).
+  - Saving an event to a student's own schedule: notices and event lists are how students find events (D2 GAP-3).
+  - Holidays, breaks, hills, stairs, and weather in walking times (D2 GAP-4).
+  - The orientation flow, study spaces, and dining from the README (D2 GAP-8).
+  - Professor ratings, cut in Week 4 because they depended on an outside ratings source.
+  - Following a single club as an interest; interests are categories only (D2 R-03).
+  - Guessing a club's categories from its description by software; a person checks them at approval (D2 R-09).
+  - Reading Expo's delivery receipts (D2 GAP-1).
+  - Schedule import from any format other than PDF.
+  - Official university maps, logos, or any connection to a student-records system.
 
 ## 8. Inherited Constraints
  
@@ -139,18 +143,19 @@ Items left out of this release are in the Won't list (section 7).
  
 ## 9. Assumptions and Open Questions
  
-- (*) marks a date proposed in this draft. Q1 to Q5 are from D2.
+- (*) marks a planned date. Q1 to Q5 are from D2. A resolved question keeps its row, with the decision and the date it was made.
+- Assumption dates are the Week 8 project plan milestones that check them.
  
 | ID | Item | Owner | Date |
 | -- | ---- | ----- | ---- |
-| A-01 | The mobile app runs on iPhone and Android as Expo development builds, and the team already has an Apple Developer Program membership. | Kaden Sawyer | 2026-12-05† |
-| A-02 | UC schedule PDFs follow the Catalyst layout that the reading rules assume (D2 GAP-9). | Kaden Sawyer | 2027-02-14* |
+| A-01 | The mobile app runs on iPhone and Android as Expo development builds, and the team already has an Apple Developer Program membership. Checked by a test push to both phones (Week 8 plan T2, IM-01). | Laila Raines | 2026-12-27* |
+| A-02 | UC schedule PDFs follow the Catalyst layout that the reading rules assume (D2 GAP-9). Checked on 5 real UC schedules (M-02, Week 8 plan IM-03). | Kaden Sawyer | 2027-01-31* |
 | A-03 | OpenStreetMap has enough campus paths for walks between most building pairs (D-02; EC-11). | Kaden Sawyer | 2027-01-31* |
 | Q1 | Which host runs the server: Render, Railway, or Azure for Students? It must not sleep, or the 10 s and 60 s budgets are at risk. | Kaden Sawyer, Laila Raines | 2027-01-31* |
-| Q2 | Do we build the mobile app with Expo development builds? Push notices and the map need them. | Kaden Sawyer | 2026-12-05* |
+| Q2 | Do we build the mobile app with Expo development builds? Push notices and the map need them. **Resolved:** yes, A1 is built as Expo development builds. | Kaden Sawyer | 2026-12-01 |
 | Q3 | Who acts as admin after the capstone, and how does an admin confirm that a requester is a club officer? | Laila Raines | 2027-04-01* |
 | Q4 | Do we set up our own sender for sign-up emails? Supabase's built-in sender allows only a few emails an hour. | Kaden Sawyer | 2027-01-31* |
-| Q5 | Do we confirm the priorities in this document and the 2-second budget in NFR-08? | Kaden Sawyer, Laila Raines | 2026-11-25* |
-| Q6 | CON-05 says events go on the student's schedule, but D2 decided not to save events there (GAP-3). Do we keep the decision and reword CON-05 in the Constraints Essay? | Laila Raines | 2026-11-25* |
-| Q7 | The advisor has not yet reviewed these documents. The review is recorded in the Technical Specification, section 7. | Kaden Sawyer, Laila Raines | 2026-11-25* |
+| Q5 | Do we confirm the priorities in this document and the 2-second budget in NFR-08? **Resolved:** yes, both as written. | Kaden Sawyer, Laila Raines | 2026-12-01 |
+| Q6 | CON-05 says events go on the student's schedule, but D2 decided not to save events there (GAP-3). Do we keep the decision and reword CON-05 in the Constraints Essay? **Resolved:** yes. Events are suggested beside the schedule, not saved to it, and CON-05 in section 8 is worded that way. | Laila Raines | 2026-12-01 |
+| Q7 | Does the advisor approve these documents? **Resolved:** Professor Zhao reviewed version 1.1 at the 2026-11-18 meeting, together with the presentation draft, and approved it as final. The review is recorded in the Technical Specification, section 7. | Kaden Sawyer, Laila Raines | 2026-11-18 |
 | Q8 | The tunable numbers (walking speed 1.2 m/s, 5-minute margin, 15-minute fallback, 8 s reading limit) are untested guesses (D2 GAP-5). | Kaden Sawyer | 2027-02-28* |

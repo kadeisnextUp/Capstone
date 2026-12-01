@@ -45,12 +45,14 @@ preferences, work out what is feasible and worth recommending.
 
 | Layer | Choice |
 | --- | --- |
-| Mobile | React Native |
-| Web | TBD |
-| Server | TBD |
-| Database | TBD |
-| Auth | TBD |
-| Maps | Open map data source (TBD) |
+| Mobile | React Native, built with Expo development builds |
+| Web | React with Vite (the A2 admin portal is a stretch goal) |
+| Server | Python and FastAPI |
+| Database | Supabase (PostgreSQL) |
+| Auth | Supabase Auth, UC email addresses only |
+| Maps | OpenStreetMap data, drawn with MapLibre on OpenFreeMap tiles |
+
+The [Technical Specification](Technical_Specification.md) gives the reason for each choice.
 
 ## Getting started
 
@@ -83,6 +85,8 @@ Capstone deliverables live in [`/docs`](docs/):
 - [Constraints Essay](docs/Constraints_Essay.md)
 - [Professional Biography](docs/Professional_Biography.md)
 - [Ethics Statement](Ethics_Statement.md) (repository root), with its attribution list in [NOTICE.md](docs/NOTICE.md)
+- [Requirements Document](Requirements_Document.md) (repository root)
+- [Technical Specification](Technical_Specification.md) (repository root)
 
 ## Status
 

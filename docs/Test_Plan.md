@@ -1,6 +1,6 @@
 **Team members:** Kaden Sawyer, Laila Raines
 **Version:** 1.0 | **Date:** 2026-11-18
-**Traces to:** [Requirements_Document.md](Requirements_Document.md) 1.1 and [Technical_Specification.md](Technical_Specification.md) 1.1. Test case IDs TC-001 to TC-069 are the ones in the Test Case column of the traceability matrix.
+**Traces to:** [Requirements_Document.md](../Requirements_Document.md) 1.1 and [Technical_Specification.md](../Technical_Specification.md) 1.1. Test case IDs TC-001 to TC-069 are the ones in the Test Case column of the traceability matrix.
  
 ## 1. Scope
  
