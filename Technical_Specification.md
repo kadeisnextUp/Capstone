@@ -1,6 +1,6 @@
 # Campus Companion: Technical Specification
 - **Team Members:** Kaden Sawyer, Laila Raines
-- **Version:** 1.2 | **Date:** 2026-12-01
+- **Version:** 1.3 | **Date:** 2026-12-11
 - **Traces to:** [Requirements_Document.md](Requirements_Document.md) version 1.2 (2026-12-01)
 - **Related Files:** [User_Stories.md](User_Stories.md) | [Design_Diagrams](docs/Design_Diagrams/) | [Test_Plan.md](Test_Plan.md)
 
@@ -11,6 +11,7 @@
 | 1.0 | 2026-11-11 | Draft from D0, before D1 and D2 were finished; the stack and most interfaces were TBD. | Laila and Kaden |
 | 1.1 | 2026-11-18 | Rebuilt from D0, D1, and D2. Interfaces use D2's revised IDs (I1a to I14), the endpoint table lists all 24 endpoints, the stack is filled in, and every matrix row names a design component. | Laila and Kaden |
 | 1.2 | 2026-12-01 | Title corrected (it read "Requirements Document"). Moved to the repository root, and now traces to Requirements Document 1.2. The Test Case column is filled in from the Week 10 Test Plan. The A2 web app and admin portal is marked as a stretch goal, following the Week 8 plan (T25). The architecture summary links the D0 diagram, and every stack row cites a requirement ID. The advisor review is recorded in section 7. | Kaden Sawyer |
+| 1.3 | 2026-12-11 | Test cases TC-070 to TC-079 (Test Plan 1.2) added for the Should and Could requirements and CON-03. | Kaden Sawyer |
  
 - **Design changes since D0, and why.** D0 itself is unchanged. D2 Part 2.15 records how its interfaces work now.
  
@@ -205,7 +206,7 @@ Items D1 and D2 mark "[Confirm]" (team skill fit with FastAPI, React, and push n
  
 ## 6. Traceability Matrix
  
-Status is Designed, In progress, or Planned. Every row has a design component, so no row is ORPHANED. Test cases are the IDs in the Week 10 [Test Plan](Test_Plan.md) (Assignment 10), which tests the 23 Must requirements with 69 cases. Should and Could requirements are not in this test cycle, and constraints are tested through the requirements that carry them. Each description names its acceptance criterion where one exists.
+Status is Designed, In progress, or Planned. Every row has a design component and at least one test case from the [Test Plan](Test_Plan.md) 1.2, so no row is ORPHANED. Each description names its acceptance criterion where one exists.
  
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 | ------ | ----------- | --------------------------- | ------ | --------- |
@@ -213,37 +214,37 @@ Status is Designed, In progress, or Planned. Every row has a design component, s
 | REQ-02 | Show 5 courses within 10 s (AC-01.1) | C1 Information Check: parse_schedule(), match_building() (D2 2.3); CourseDraft (D1 Part 5) | Designed | TC-004 to TC-006 |
 | REQ-03 | Review, confirm in 5 s, or cancel (AC-01.2, AC-01.3) | C1 Information Check: PUT /v1/schedule/courses, replace_courses (D1 Part 5; D2 2.2); A1 import flow (2.14) | Designed | TC-007 to TC-009 |
 | REQ-04 | No courses or unreadable: manual entry in 10 s (AC-01.4) | C1 Information Check: import_schedule() error paths (D2 2.3; EC-03, EC-06, EC-08) | Designed | TC-010 to TC-012 |
-| REQ-05 | Building suggestions in 2 s (AC-01.5) | C1 Information Check: GET /v1/buildings (D1 Part 5); building table (D1 Figure 2) | Designed | Not in this test cycle (Should) |
+| REQ-05 | Building suggestions in 2 s (AC-01.5) | C1 Information Check: GET /v1/buildings (D1 Part 5); building table (D1 Figure 2) | Designed | TC-070 |
 | REQ-06 | Save nothing before consent | C1 Information Check and G1 Authentication: consented_at, require_consent (D2 2.3, 2.10) | Designed | TC-013 to TC-015 |
 | REQ-07 | Save 0 to 20 interest categories | C1 Information Check: PUT /v1/me/interests (D2 2.3); C5 Club Categories list (2.7) | Designed | TC-016 to TC-018 |
 | REQ-08 | Walk time and status for each leg | C2 Route Planner: build_walk_table(), get_walk(), GET /v1/schedule/routes (D1 3.1, Part 5; D2 2.4) | Designed | TC-019 to TC-021 |
-| REQ-09 | Draw each walk on a map | C2 Route Planner: walk_time.path (D1 Figure 2); A1 and A2 route map; E3 (D2 2.14) | Designed | Not in this test cycle (Should) |
+| REQ-09 | Draw each walk on a map | C2 Route Planner: walk_time.path (D1 Figure 2); A1 and A2 route map; E3 (D2 2.14) | Designed | TC-071 |
 | REQ-10 | Suggest events that fit between classes | C3 Event Check: suggest_events() (D1 3.2); C6 list_candidate_events() (I6, D2 2.8) | Designed | TC-022 to TC-024 |
 | REQ-11 | List published events with a category filter | C6 Event Classifier: GET /v1/events and /{event_id} (D2 2.8) | Designed | TC-025 to TC-027 |
 | REQ-12 | Request, approve, or deny a club | C4 Club Check: club_request, decide_club_request (D2 2.6, Figure 4a); admin endpoints on /docs until the A2 admin portal (2.14, stretch goal) exists; E2 check (I12) | Designed | TC-028 to TC-030 |
-| REQ-13 | Revoke a club and cancel its events | C4 Club Check: revoke endpoint; cancel_club_events (D2 2.6, 2.8) | Designed | Not in this test cycle (Could) |
-| REQ-14 | Limit event categories to the club's | C5 Club Categories: resolve_event_categories(), club_category (D2 2.7) | Designed | Not in this test cycle (Should) |
+| REQ-13 | Revoke a club and cancel its events | C4 Club Check: revoke endpoint; cancel_club_events (D2 2.6, 2.8) | Designed | TC-072 |
+| REQ-14 | Limit event categories to the club's | C5 Club Categories: resolve_event_categories(), club_category (D2 2.7) | Designed | TC-073 |
 | REQ-15 | Post an event, listed in 5 s (AC-02.1 list) | C6 Event Classifier: save_event() (D1 Part 5), publish_event (D2 2.8, Figure 3); C4 posting endpoint (2.6) | Designed | TC-031 to TC-033 |
 | REQ-16 | Reject a missing field, 0 notices (AC-02.3) | C6 Event Classifier: save_event() errors (D1 Part 5; D2 2.8, Figure 3) | Designed | TC-034 to TC-036 |
 | REQ-17 | Notice within 60 s, with retries (AC-02.1) | C7 Interest Finder: notification_job, process_job() (D2 2.9, Figure 4c); G2 Notifications: send_push() (2.11) | Designed | TC-037 to TC-039 |
 | REQ-18 | Cancel and send a cancel notice in 60 s (AC-02.2) | C6 Event Classifier: cancel_event (D2 2.8, Figure 4b); C7 Interest Finder: cancelled jobs (2.9) | Designed | TC-040 to TC-042 |
-| REQ-19 | Show the interested count before cancelling | C7 Interest Finder: count_interested() (D2 2.9); C4 GET /v1/clubs/{club_id}/events | Designed | Not in this test cycle (Should) |
+| REQ-19 | Show the interested count before cancelling | C7 Interest Finder: count_interested() (D2 2.9); C4 GET /v1/clubs/{club_id}/events | Designed | TC-074 |
 | REQ-20 | Register and remove push tokens | G2 Notifications: push_device, POST and DELETE /v1/devices, I13 (D2 2.11) | Designed | TC-043 to TC-045 |
 | NFR-01 | Withdrawing consent deletes courses and interests | C1 Information Check: DELETE /v1/me/consent function (D2 2.3) | Designed | TC-046 to TC-048 |
 | NFR-02 | Store and send the minimum | G4 Logging allow-list (D2 2.13); G2 messages (2.11); A1 keeps no schedule on disk (2.14); C7 job cleanup (2.9) | Designed | TC-049 to TC-051 |
 | NFR-03 | Account deletion removes everything | C1 Information Check: DELETE /v1/me, delete_account_data, cascades (D2 2.2, 2.3) | Designed | TC-052 to TC-054 |
 | NFR-04 | Data isolation and secrets | G1 Authentication (D2 2.10); G3 Configuration (2.12); row-level security (D1 Part 2) | Designed | TC-055 to TC-057 |
 | NFR-05 | Open map data only, with credit | E1 Open Map Data and C2 Route Planner: import_map() (D2 2.4); E3 OpenFreeMap (2.14) | Designed | TC-058 to TC-060 |
-| NFR-06 | All 23 categories, filterable | C5 Club Categories: category list (D2 2.7); C6 GET /v1/events?category_id (2.8) | Designed | Not in this test cycle (Should) |
+| NFR-06 | All 23 categories, filterable | C5 Club Categories: category list (D2 2.7); C6 GET /v1/events?category_id (2.8) | Designed | TC-075 |
 | NFR-07 | Free tiers except a host up to $7 a month | Whole system: build versus reuse (D2 2.16); host not chosen (Q1) | In progress | TC-061 to TC-063 |
-| NFR-08 | Suggestions within 2 s | C3 Event Check: suggest_events() (D1 3.2) | Designed | Not in this test cycle (Should) |
+| NFR-08 | Suggestions within 2 s | C3 Event Check: suggest_events() (D1 3.2) | Designed | TC-076 |
 | NFR-09 | Only confirmed UC emails | G1 Authentication: current_user() step 3 (D2 2.10); G3 ALLOWED_EMAIL_DOMAINS (2.12); A1 and A2 sign-up check; email sender open (Q4) | In progress | TC-064 to TC-066 |
 | NFR-10 | Accessibility for every field | A1 Mobile app: accessibility rules (D2 2.14); full names from the API (D1 Part 5) | Designed | TC-067 to TC-069 |
-| NFR-11 | No partial writes | C1, C4, C6, and C7: PostgreSQL functions through rpc() (D2 2.2, R-05) | Designed | Not in this test cycle (Should) |
-| NFR-12 | No lost notice jobs after a restart | C7 Interest Finder: claim_notification_jobs lease (D2 2.9, Figure 4c); notification_job (2.2) | Designed | Not in this test cycle (Should) |
+| NFR-11 | No partial writes | C1, C4, C6, and C7: PostgreSQL functions through rpc() (D2 2.2, R-05) | Designed | TC-077 |
+| NFR-12 | No lost notice jobs after a restart | C7 Interest Finder: claim_notification_jobs lease (D2 2.9, Figure 4c); notification_job (2.2) | Designed | TC-078 |
 | CON-01 | FERPA consent | C1 Information Check and G1 Authentication (REQ-06, NFR-01) | Designed | Through REQ-06 and NFR-01: TC-013 to TC-015, TC-046 to TC-048 |
 | CON-02 | Open map source | E1 Open Map Data, C2 Route Planner, E3 (NFR-05) | Designed | Through NFR-05: TC-058 to TC-060 |
-| CON-03 | Low consent friction | A1 Mobile app: one consent screen in the first-run flow (D2 2.14) | Designed | None (no tested requirement carries it) |
+| CON-03 | Low consent friction | A1 Mobile app: one consent screen in the first-run flow (D2 2.14) | Designed | TC-079 |
 | CON-04 | Filter by identity-based groups | C5 Club Categories; C6 Event Classifier filter (NFR-06) | Designed | Through REQ-07 and REQ-11: TC-016 to TC-018, TC-025 to TC-027 |
 | CON-05 | Events next to the schedule | C3 Event Check and the A1 "For you" screen (D2 2.14) | Designed | Through REQ-10: TC-022 to TC-024 |
  
@@ -254,4 +255,4 @@ Status is Designed, In progress, or Planned. Every row has a design component, s
 | Date of advisor review | 2026-11-18, in the same meeting as the presentation draft review ([Advisor_Feedback.md](Presentation/Advisor_Feedback.md)), with Kaden Sawyer, Laila Raines, and Professor Yu Zhao |
 | What was discussed | The Requirements Document and this Technical Specification, both version 1.1 |
 | Outcome | Professor Zhao approved both documents as final. |
-| Changes it produced | None. The version 1.2 changes in section 1 came after the review: corrections, links, test case IDs, and alignment with the Week 8 plan. No requirement was added, withdrawn, or renumbered. |
+| Changes it produced | None. The version 1.2 and 1.3 changes in section 1 came after the review: corrections, links, test case IDs, and alignment with the Week 8 plan. No requirement was added, withdrawn, or renumbered. |

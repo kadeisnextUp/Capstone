@@ -1,16 +1,16 @@
 # Campus Companion: Test Plan
 - **Team members:** Kaden Sawyer, Laila Raines
-- **Version:** 1.1 | **Date:** 2026-12-01
+- **Version:** 1.2 | **Date:** 2026-12-11
 - **Owner:** Laila Raines, test lead. Each case names the owner of the component it tests, who maintains that case. Following the Week 8 plan, Kaden Sawyer owns the server (C1 to C7, G1 to G4, and A2) and Laila Raines owns the A1 Mobile app.
-- **Traces to:** [Requirements_Document.md](Requirements_Document.md) 1.2 and [Technical_Specification.md](Technical_Specification.md) 1.2. Test case IDs TC-001 to TC-069 are the ones in the Test Case column of the traceability matrix.
+- **Traces to:** [Requirements_Document.md](Requirements_Document.md) 1.2 and [Technical_Specification.md](Technical_Specification.md) 1.3. Test case IDs TC-001 to TC-079 are the ones in the Test Case column of the traceability matrix.
+- **Changes in 1.2:** TC-070 to TC-079 added, one for each Should and Could requirement and CON-03.
 - **Changes in 1.1:** The milestones in section 7 and the case owners now follow the Week 8 plan. A2 is treated as a stretch goal, the tools and device versions are named, and NFR-05 and NFR-10 each gained an edge or failure case. The plan moved to the repository root.
  
 ## 1. Scope
  
-**In scope this cycle.** The 23 Must requirements (MoSCoW): REQ-01 to REQ-04, REQ-06 to REQ-08, REQ-10 to REQ-12, REQ-15 to REQ-18, REQ-20, NFR-01 to NFR-05, NFR-07, NFR-09, and NFR-10, with 69 test cases. Components: C1 to C7, G1 to G4, A1, and the interfaces I1a to I14 between them. A2 is tested only if it is built (stretch goal, Week 8 plan T25). Until then, the admin cases for REQ-12 call the admin endpoints from FastAPI's /docs page. The CON-01 to CON-05 constraints are covered through the requirements that carry them.
+**In scope this cycle.** The 23 Must requirements (MoSCoW): REQ-01 to REQ-04, REQ-06 to REQ-08, REQ-10 to REQ-12, REQ-15 to REQ-18, REQ-20, NFR-01 to NFR-05, NFR-07, NFR-09, and NFR-10, with 69 test cases. The Should and Could requirements and CON-03 have one case each (TC-070 to TC-079). Components: C1 to C7, G1 to G4, A1, and the interfaces I1a to I14 between them. A2 is tested only if it is built (stretch goal, Week 8 plan T25). Until then, the admin cases for REQ-12 call the admin endpoints from FastAPI's /docs page. CON-01, CON-02, CON-04, and CON-05 are covered through the requirements that carry them, and CON-03 by its own case, TC-079.
  
 **Out of scope.**
-- The 8 Should requirements (REQ-05, REQ-09, REQ-14, REQ-19, NFR-06, NFR-08, NFR-11, NFR-12) and the Could requirement REQ-13: they get no test cases this cycle and are checked by the demos and by the unit tests that already cover their code. Cases for them can be added if time allows.
 - The A2 Web app and admin portal, a stretch goal (Week 8 plan T25) that starts only if IM-06 is met. If it is built, the A2 steps in TC-028, TC-059, and TC-064 are run as well.
 - Won't features (Requirements section 7): editing events, saving events to a schedule, holidays, hills, stairs and weather, the orientation flow, study spaces and dining, professor ratings, following a single club, software guessing of categories, Expo delivery receipts (GAP-1), non-PDF schedule import, and any connection to official UC maps or student records.
 - Known limitations we accept: no timing budget beyond those in section 3 (GAP-5), notices only reach online phones that allow notifications (GAP-6), cancel notices after an interest change (GAP-7).
@@ -30,7 +30,7 @@ This project has no sensors or machine learning. Its two measured algorithms are
 | ----- | ------------- | -------------- |
 | Unit (pytest, run on every commit) | 45 | parse_schedule(), match_building(), build_walk_table(), suggest_events(), resolve_event_categories(), build_notice(), log redaction, load_settings() |
 | Integration (API against a test Supabase project) | 30 | Endpoints and error codes, row-level security, the SQL functions (replace_courses, publish_event, cancel_event, claim_notification_jobs), the worker with a stubbed Expo |
-| System (apps and server on staging) | 69 | The cases in section 4, run on real phones and the staging server, with the admin steps on the /docs page (or A2, if built) |
+| System (apps and server on staging) | 79 | The cases in section 4, run on real phones and the staging server, with the admin steps on the /docs page (or A2, if built) |
 | Acceptance (users and advisor) | 8 | The volunteer sessions, the club head sessions, and the two advisor demos |
  
 ## 3. Measurable Success Criteria
@@ -44,7 +44,7 @@ This project has no sensors or machine learning. Its two measured algorithms are
 | M-05 | Overlapping suggestions | 0 of the suggested events overlap a class | Script over 200 seeded events and 3 student schedules | REQ-10 |
 | M-06 | Event listed after posting | 5 s or less | Stopwatch, 10 posts | REQ-15 |
 | M-07 | Notice delivery time | 60 s or less, 100% of active phones, over 10 events | Phone clocks and the job row's created_at and finished_at | REQ-17, REQ-18 |
-| M-08 | Partial writes after a forced failure | 0 rows | Row counts after failure injection on each SQL function | NFR-01 |
+| M-08 | Partial writes after a forced failure | 0 rows | Row counts after failure injection on each SQL function | NFR-01, NFR-11 |
 | M-09 | Rows left after account deletion | 0 in 5 tables | Row counts after DELETE /v1/me | NFR-03 |
 | M-10 | Secrets found in the repository and git history | 0 | GitHub secret scanning on the public repository, which covers its full git history | NFR-04 |
 | M-11 | Requests without a valid token that get 401, and non-UC emails that get 403 | 100% | Script of 20 requests each | NFR-04, NFR-09 |
@@ -128,6 +128,16 @@ Status values are Pass, Fail, Blocked, or Not Run. Nothing has been run yet, so 
 | TC-067 | NFR-10 (A1; Laila): VoiceOver on iPhone | 1. Turn on VoiceOver. 2. Walk through sign-in, consent, review, Today, For you, All events, and Settings. | Every schedule and event field has a label and is read in visual order. | Not Run |
 | TC-068 | NFR-10 (A1; Laila): TalkBack on Android | 1. Repeat on an Android phone with TalkBack. | Same result as the iPhone. | Not Run |
 | TC-069 | NFR-10 (A1; Laila): Edge: touch targets, spoken times, and a tight leg in grayscale | 1. Measure each button. 2. Listen to the times. 3. View each screen in grayscale, including a day with a tight leg. | Buttons at least 44 by 44 points; times read as words ('6 PM to 8 PM'); the tight status is shown in words and nothing is shown by color alone. | Not Run |
+| TC-070 | REQ-05 (C1; Kaden): Building suggestions (AC-01.5) | 1. GET /v1/buildings?q=bal. 2. GET /v1/buildings?q=ba. | 1 to 5 buildings in 2 s or less, short codes first; 422 query_too_short. | Not Run |
+| TC-071 | REQ-09 (A1; Laila): Walk on a map (EC-71) | 1. Tap a leg on Today. 2. Block the map tiles and tap it again. | Line, markers, minutes, distance, and OpenStreetMap credit shown; the line still draws without tiles. | Not Run |
+| TC-072 | REQ-13 (C4; Kaden): Revoke a club | 1. As an admin, revoke a verified club with 2 upcoming events. | 200 with verified false and cancelled_events 2; a cancel job queued for each. | Not Run |
+| TC-073 | REQ-14 (C5; Kaden): Event categories (EC-29) | 1. A club in Cultural posts an event with no categories, then one with Religious. | The first gets the club's categories; the second gets 422 category_not_allowed. | Not Run |
+| TC-074 | REQ-19 (C7; Kaden): Interested count | 1. 5 students share a category with an event. 2. The head opens Cancel. | The count shows 5 and no names. | Not Run |
+| TC-075 | NFR-06 (C5, C6; Kaden): Categories and filter | 1. GET /v1/categories. 2. Filter the event list by Cultural. | 23 categories, including Cultural and Religious; only Cultural events listed. | Not Run |
+| TC-076 | NFR-08 (C3; Kaden): Suggestion time | 1. GET /v1/events/suggested 10 times with the 200 seeded events. | Every reply in 2 s or less. | Not Run |
+| TC-077 | NFR-11 (C1, C6; Kaden): Forced failure in a database function (M-08) | 1. Force an error inside replace_courses, then publish_event. 2. Count rows. | 503; 0 partial changes. | Not Run |
+| TC-078 | NFR-12 (C7; Kaden): Restart while sending (EC-41) | 1. Stop the server while a job is sending. 2. Restart it. | The job finishes and none are lost; a repeat shows once on the phone. | Not Run |
+| TC-079 | CON-03 (A1; Laila): Consent step | 1. Sign up a new account and count the consent screens. | One consent screen, agreed with one tap. | Not Run |
 
  
 ## 5. Test Environment
@@ -155,16 +165,16 @@ Status values are Pass, Fail, Blocked, or Not Run. Nothing has been run yet, so 
 | Milestone (Week 8 plan) | Date | Test activity | Owner | Evidence |
 | ----------------------- | ---- | ------------- | ----- | -------- |
 | IM-01 Server and app skeletons run | 2026-12-27 | Unit (sprint): settings check and log redaction in CI; smoke: the development build opens on both phones and receives a test push | Laila checks the server; Kaden checks the app | CI run with the redaction unit test passing; test push received on both phones (Requirements A-01) |
-| IM-02 Foundation, sign-in, and consent working | 2027-01-17 | Integration (sprint): migrations on a fresh project, row-level security, consent, interests, deletion, UC email: TC-013 to TC-018, TC-046 to TC-048, TC-052 to TC-054, TC-056, TC-057, TC-064 to TC-066 | Laila checks the server; Kaden checks the sign-up screens | Test log; M-08, M-09, M-11 |
+| IM-02 Foundation, sign-in, and consent working | 2027-01-17 | Integration (sprint): migrations on a fresh project, row-level security, consent, interests, deletion, UC email: TC-013 to TC-018, TC-046 to TC-048, TC-052 to TC-054, TC-056, TC-057, TC-064 to TC-066, TC-079 | Laila checks the server; Kaden checks the sign-up screens | Test log; M-08, M-09, M-11 |
 | IM-03 Schedule PDF import and walk table working | 2027-01-31 | Unit and integration (sprint): PDF reader, import endpoint, map import: TC-001 to TC-006, TC-010 to TC-012, TC-060; 10 timed walks | Laila (she supplies the PDFs and times the walks) | Test log; M-01, M-02, M-04 |
-| IM-04 Schedule saved and walks returned on staging over HTTPS | 2027-02-14 | Integration and first system run on staging: TC-007 to TC-009, TC-019 to TC-021, TC-055, TC-058, TC-061 to TC-063 | Laila checks the server; Kaden checks the import screens | Staging test log; M-03, M-10, M-15 |
-| IM-05 MAJOR: Mid-project demo to the advisor | 2027-02-28 (demo 2027-03-03) | System and acceptance before the review: the student flow on a phone; a club request approved on /docs; an event posted, listed, and cancelled: TC-025 to TC-036, TC-059 | Both members; Professor Zhao watches the demo | Test log; M-06; advisor feedback in the notebook |
-| IM-06 Server complete | 2027-03-14 | Integration and system (sprint): suggestions, notices, devices, cancel notices, job cleanup: TC-022 to TC-024, TC-037 to TC-043, TC-045, TC-049, TC-051 | Laila checks the server; Kaden checks the club head screens | M-05 overlap script; M-07 on both phones; M-12 |
+| IM-04 Schedule saved and walks returned on staging over HTTPS | 2027-02-14 | Integration and first system run on staging: TC-007 to TC-009, TC-019 to TC-021, TC-055, TC-058, TC-061 to TC-063, TC-070 | Laila checks the server; Kaden checks the import screens | Staging test log; M-03, M-10, M-15 |
+| IM-05 MAJOR: Mid-project demo to the advisor | 2027-02-28 (demo 2027-03-03) | System and acceptance before the review: the student flow on a phone; a club request approved on /docs; an event posted, listed, and cancelled: TC-025 to TC-036, TC-059, TC-071 to TC-073, TC-075 | Both members; Professor Zhao watches the demo | Test log; M-06; advisor feedback in the notebook |
+| IM-06 Server complete | 2027-03-14 | Integration and system (sprint): suggestions, notices, devices, cancel notices, job cleanup: TC-022 to TC-024, TC-037 to TC-043, TC-045, TC-049, TC-051, TC-074, TC-076 to TC-078 | Laila checks the server; Kaden checks the club head screens | M-05 overlap script; M-07 on both phones; M-12 |
 | IM-07 Mobile app feature complete and accessible | 2027-03-28 | System: every A1 flow in D2 2.14 on both phones; sign-out, on-device storage, VoiceOver, and TalkBack: TC-044, TC-050, TC-067 to TC-069 | Kaden runs the app flows; Laila runs the screen-reader pass | Flow checklist; M-13 |
-| IM-08 MAJOR: Feature freeze with all Must tests passing | 2027-04-11 (demo 2027-04-07) | Acceptance: volunteer and club head sessions (T23). System: regression of all 69 cases and the D2 edge cases on staging (T24); TC swap with another team | Laila runs T23 and T24, and Kaden fixes server defects; Professor Zhao watches the demo | Completed Status column; M-14; defect list; matrix statuses moved to Tested |
+| IM-08 MAJOR: Feature freeze with all Must tests passing | 2027-04-11 (demo 2027-04-07) | Acceptance: volunteer and club head sessions (T23). System: regression of all 79 cases and the D2 edge cases on staging (T24); TC swap with another team | Laila runs T23 and T24, and Kaden fixes server defects; Professor Zhao watches the demo | Completed Status column; M-14; defect list; matrix statuses moved to Tested |
 | IM-09 MAJOR: Showcase | 2027-04-13 | Smoke test of the 10 core cases on the demo phones that morning | Kaden and Laila | Signed checklist |
 
-Every case runs first at the milestone where its feature is finished, and all 69 run again at IM-08. Protected blocks PB1 to PB3 in the Week 8 plan hold the reruns before IM-05, IM-08, and IM-09.
+Every case runs first at the milestone where its feature is finished, and all 79 run again at IM-08. Protected blocks PB1 to PB3 in the Week 8 plan hold the reruns before IM-05, IM-08, and IM-09.
 
 ## 8. Definition of Done
  
@@ -177,7 +187,7 @@ Every case runs first at the milestone where its feature is finished, and all 69
 - [ ] It has no open High defect.
 
 **The project is done when:**
-- [ ] All 69 cases are run, 100% of Must cases pass, and the matrix Status column says Tested.
+- [ ] All 79 cases are run, 100% of Must cases pass, and the matrix Status column says Tested.
 - [ ] Every metric in section 3 has a measured value recorded.
 - [ ] The secret scan, row-level security check, and deletion check are clean.
 - [ ] The advisor has seen the demo and recorded feedback, and both members have signed off in the notebook.
