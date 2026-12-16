@@ -1,0 +1,29 @@
+[project]
+name = "campus-companion-server"
+version = "0.1.0"
+description = "Campus Companion API server (C1 to C7, G1 to G4)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "pydantic-settings>=2.16.4",
+    "tzdata>=2026.6",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
