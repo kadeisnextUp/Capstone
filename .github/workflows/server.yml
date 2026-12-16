@@ -1,9 +1,10 @@
 name: server-test
 on:
   pull_request:
-    # only run once a PR touches server/ (no app code yet)
+    # only run once a PR touches server/ or this workflow
     paths:
       - 'server/**'
+      - '.github/workflows/server.yml'
 
 jobs:
   test:
@@ -12,12 +13,13 @@ jobs:
       run:
         working-directory: ./server
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
-          node-version: '20'
-          cache: 'npm'
-          cache-dependency-path: server/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
+          enable-cache: true
+          cache-dependency-glob: server/uv.lock
+      # uv reads server/.python-version and installs that Python
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
